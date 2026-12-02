@@ -57,7 +57,7 @@ class TicketService:
         if len(message.strip()) < MIN_MESSAGE_LENGTH:
             raise ValueError("El mensaje es demasiado corto")
 
-        if is_premium or "urgente" in message.lower():
+        if is_premium or "urgente" in message.lower() or "reembolso" in message.lower():
             priority = "alta"
         elif previous_tickets > 3:
             priority = "media"
